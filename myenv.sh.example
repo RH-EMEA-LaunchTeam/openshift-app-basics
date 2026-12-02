@@ -9,7 +9,7 @@ export WORKSHOP_USER="student-01"
 # Shared cluster: the namespace name is the student id.
 export WORKSHOP_NAMESPACE="${WORKSHOP_USER}"
 export APPS_DOMAIN="apps.<cluster-domain>"
-export GIT_REPO_URL="https://github.com/JWimsingues/openshift-app-basics.git"
+export GIT_REPO_URL="https://github.com/RH-EMEA-LaunchTeam/openshift-app-basics.git"
 export GIT_REVISION="main"
 export CLUSTER_API_URL="https://api.<cluster-domain>:6443"
 

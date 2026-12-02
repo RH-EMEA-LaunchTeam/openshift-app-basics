@@ -1,7 +1,7 @@
 {
   "name": "openshift-app-basics",
   "description": "OpenShift application basics - Course Documentation Site",
-  "homepage": "https://jwimsingues.github.io/openshift-app-basics",
+  "homepage": "https://rh-emea-launchteam.github.io/openshift-app-basics",
   "dependencies": {
     "@antora/cli": "^2.3.1",
     "@antora/site-generator-default": "^2.3.1",
@@ -23,7 +23,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JWimsingues/openshift-app-basics.git"
+    "url": "git+https://github.com/RH-EMEA-LaunchTeam/openshift-app-basics.git"
   },
   "license": "Apache-2.0",
   "babel": {

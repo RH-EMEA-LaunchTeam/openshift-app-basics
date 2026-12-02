@@ -13,6 +13,10 @@ The Service keeps one address for both Pods.
 * xref:01-pods.adoc[Lab 1] is complete
 * You are in the repository root
 
+TIP: Missed an earlier lab, or want to repeat this one?
+Run `./scripts/catch-up.sh 2` from the repository root.
+See xref:catch-up.adoc[Catch up to a lab].
+
 == How it works
 
 A Deployment owns a ReplicaSet. The ReplicaSet owns the Pods.

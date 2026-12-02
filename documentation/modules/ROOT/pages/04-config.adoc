@@ -14,6 +14,10 @@ The page shows the ConfigMap text. The page does not show the token.
 * The Route `workshop-web` exists
 * You are in the repository root
 
+TIP: Missed an earlier lab, or want to repeat this one?
+Run `./scripts/catch-up.sh 4` from the repository root.
+See xref:catch-up.adoc[Catch up to a lab].
+
 == How it works
 
 A ConfigMap holds plain text that a Pod can mount as files.

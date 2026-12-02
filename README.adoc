@@ -6,7 +6,7 @@ The cluster is shared. Each student uses one namespace.
 
 == View the Course
 
-The full course is published at: https://jwimsingues.github.io/openshift-app-basics
+The full course is published at: https://rh-emea-launchteam.github.io/openshift-app-basics
 
 == Sessions
 
@@ -67,6 +67,9 @@ The generated site is output to `gh-pages/`.
 | `gitops/`
 | Manifests that OpenShift GitOps syncs
 
+| `scripts/`
+| Student helpers: `catch-up.sh` jumps to the start of any lab, `envsubst-shim.sh` replaces a missing `envsubst`
+
 | `instructor/`
-| Instructor progress view and shared-cluster setup. Not part of the student navigation.
+| Instructor progress view, shared-cluster setup, and bulk catch-up. Not part of the student navigation.
 |===

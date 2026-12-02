@@ -10,10 +10,9 @@ Later labs use the variables you export here.
 [#prerequisites]
 == Prerequisites
 
-* `oc` from OpenShift {ocp-version}
-* `git`
-* `envsubst` from the `gettext` package
-* `curl`
+* One of these terminals:
+** The OpenShift web terminal in your browser. You install nothing. See <<web-terminal,Option C>>.
+** A local terminal with `oc` from OpenShift {ocp-version}, `git`, `envsubst` from the `gettext` package, and `curl`
 * A student id that looks like `student-01`
 * The instructor already created your namespace, quota, and RoleBinding
 * The instructor already installed OpenShift GitOps {gitops-version}
@@ -57,6 +56,36 @@ Someone else already filled in `myenv.sh`.
 . Do not change the context name. It must stay `cluster`.
 
 NOTE: `myenv.sh` contains your password. Do not commit it. The file is listed in `.gitignore`.
+
+[#web-terminal]
+=== Option C - Web terminal
+
+Use this option if you cannot install `oc` on your laptop.
+The terminal runs in the cluster and opens in the OpenShift web console.
+You are already logged in there, so you do not run `oc login`.
+
+. Open the web console URL from the instructor and log in with your student user.
+. Select your project. Its name is your student id.
+. Click the terminal icon (`>_`) in the top bar, then click *Start*.
+. In the terminal, name the context `cluster` and export the variables.
+Use the values from the instructor.
++
+[.console-input]
+[source,bash]
+----
+oc config rename-context "$(oc config current-context)" cluster
+export WORKSHOP_USER="student-01"
+export WORKSHOP_NAMESPACE="${WORKSHOP_USER}"
+export APPS_DOMAIN="apps.<cluster-domain>"
+export GIT_REPO_URL="https://github.com/RH-EMEA-LaunchTeam/openshift-app-basics.git"
+export GIT_REVISION="main"
+----
+
+Keep the lab guide in one browser tab and the web console in another.
+
+IMPORTANT: The web terminal stops when it is idle, and a new terminal starts empty.
+If that happens, run the commands in this option again, and clone the repository again (step 3).
+Your objects in the cluster stay. If you are not sure what state they are in, use xref:catch-up.adoc[Catch up to a lab].
 
 .Verify: The context name is cluster
 [%collapsible]
@@ -147,6 +176,26 @@ student-01 student-01 apps.cluster.example.com
 git clone "${GIT_REPO_URL}"
 cd openshift-app-basics
 ----
+
+If `git` is not available, download the branch as an archive instead:
+
+[.console-input]
+[source,bash]
+----
+curl -sL "${GIT_REPO_URL%.git}/archive/refs/heads/${GIT_REVISION}.tar.gz" | tar xz
+mv "openshift-app-basics-${GIT_REVISION}" openshift-app-basics
+cd openshift-app-basics
+----
+
+The labs use `envsubst`. If `command -v envsubst` prints nothing, load the small replacement in this repository:
+
+[.console-input]
+[source,bash]
+----
+source scripts/envsubst-shim.sh
+----
+
+Run it again if you open a new terminal.
 
 .Verify: The lab folders exist
 [%collapsible]

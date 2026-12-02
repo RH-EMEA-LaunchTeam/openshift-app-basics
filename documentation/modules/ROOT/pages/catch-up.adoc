@@ -1,0 +1,135 @@
+= Catch up to a lab
+:page-time: 5
+include::_attributes.adoc[]
+
+Time: 5 minutes.
+
+Each lab builds on the one before it.
+If you missed a lab, or your namespace is in a bad state, you can jump to the start of any lab.
+One script does the work.
+
+== Prerequisites
+
+* xref:00-setup.adoc[Cluster setup] is complete
+* `WORKSHOP_USER` and `WORKSHOP_NAMESPACE` are set in your shell
+* `APPS_DOMAIN` is set if you catch up to Lab 4 or later
+* You are in the repository root
+
+== How it works
+
+`scripts/catch-up.sh` takes the number of the lab you want to start.
+
+. It deletes the workshop objects in your namespace.
+These are the objects with the label `app=workshop-web`, your progress records, and the Lab 6 Application.
+. It applies the end state of every earlier lab with the same files the labs use.
+. It records progress for every earlier lab, so the instructor view stays correct.
+. It waits until the app is ready.
+
+The script changes only your namespace.
+You can run it again at any time. You can also use it to go back to an earlier lab.
+
+[cols="1,4",options="header"]
+|===
+| Start at | What the script leaves in your namespace
+
+| Lab 1
+| Nothing. A clean namespace.
+
+| Lab 2
+| The two-container Pod from Lab 1
+
+| Lab 3
+| The Deployment and the Service from Lab 2
+
+| Lab 4
+| Lab 3 objects: the Deployment, the Service, the Ingress, and the Route
+
+| Lab 5
+| Lab 4 objects: the ConfigMap, the Secret, the Deployment that mounts them, the Service, the Ingress, and the Route
+
+| Lab 6
+| Lab 5 objects: the same as Lab 4, with the Deployment from Lab 5 (requests, limits, and probes)
+|===
+
+== Steps to apply
+
+=== 1. Preview the changes
+
+*What:* Run the script with `--dry-run`.
+
+*Why:* You see the files it applies before it deletes anything.
+
+[.console-input]
+[source,bash]
+----
+./scripts/catch-up.sh 4 --dry-run
+----
+
+Replace `4` with the lab you want to start.
+
+'''
+
+=== 2. Catch up
+
+*What:* Run the script with the lab number.
+
+*Why:* Your namespace gets the state that lab expects.
+
+The script asks before it deletes objects. Type `y` to continue.
+
+icon:clock[] ~1 minute (Pods pull the image)
+
+[.console-input]
+[source,bash]
+----
+./scripts/catch-up.sh 4
+----
+
+.Verify: The app is running and earlier labs are recorded
+[%collapsible]
+====
+[.console-input]
+[source,bash]
+----
+oc get pods -l app=workshop-web -n "${WORKSHOP_NAMESPACE}" --context cluster
+oc get configmap -l workshop.redhat.com/progress=true -n "${WORKSHOP_NAMESPACE}" --context cluster
+----
+
+[.console-output]
+[source,bash]
+----
+NAME                            READY   STATUS    RESTARTS   AGE
+workshop-web-7d9c8b6f4d-abcde   1/1     Running   0          30s
+workshop-web-7d9c8b6f4d-fghij   1/1     Running   0          30s
+
+NAME                  DATA   AGE
+progress-00-setup     3      35s
+progress-01-pods      3      35s
+progress-02-deploy    3      35s
+progress-03-ingress   3      35s
+----
+====
+
+Now open the lab and start at step 1.
+
+== Options
+
+[cols="2,4",options="header"]
+|===
+| Option | Description
+
+| `--dry-run`
+| Print the plan and the files. Change nothing.
+
+| `--yes`
+| Do not ask before deleting objects
+
+| `--context NAME`
+| `oc` context. The default is `cluster`.
+
+| `--namespace NAME`
+| Namespace. The default is `WORKSHOP_NAMESPACE`.
+
+| `--user ID`
+| Student id in the progress records. The default is `WORKSHOP_USER`.
+|===

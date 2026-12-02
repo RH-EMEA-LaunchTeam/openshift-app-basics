@@ -13,6 +13,10 @@ Then you run one container, inspect its image, and add a second container to the
 * `oc whoami --context cluster` prints your student id
 * You are in the repository root
 
+TIP: Want a clean namespace to start over?
+Run `./scripts/catch-up.sh 1` from the repository root.
+See xref:catch-up.adoc[Catch up to a lab].
+
 == How it works
 
 A container is a running process from an image.

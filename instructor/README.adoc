@@ -20,6 +20,10 @@ A merge patch replaces that list.
 ----
 oc patch argocd openshift-gitops -n openshift-gitops --context cluster --type merge -p '{"spec":{"sourceNamespaces":["student-*"]}}'
 ----
+. Install the Web Terminal operator from OperatorHub, for all namespaces.
++
+Students whose laptops cannot run `oc` use the web terminal in the console.
+See the student setup page, Option C.
 . Create the AppProject.
 +
 [source,bash]
@@ -69,6 +73,31 @@ They store those values in `myenv.sh`.
 The RoleBinding grants `admin` in that namespace only.
 
 See link:https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/1.21/html/argo_cd_applications/managing-apps-in-non-control-plane-namespaces[Managing applications in non-control plane namespaces].
+
+== Catch up students
+
+`scripts/catch-up.sh` puts one namespace in the state a lab expects.
+Students can run it themselves. See the *Catch up to a lab* page.
+
+To prepare many namespaces at once, run the wrapper as cluster-admin.
+It runs `scripts/catch-up.sh` for each student id.
+It deletes the workshop objects in each namespace, applies the earlier labs, and records their progress.
+
+Use it before a session that does not start at Lab 1, or to rerun a lab for everyone.
+
+[source,bash]
+----
+# Every student starts Session 2 at Lab 3
+./instructor/catch-up-students.sh --lab 3
+
+# Lab 4 and later need the apps domain for the Ingress host
+APPS_DOMAIN=apps.cluster.example.com ./instructor/catch-up-students.sh --lab 5
+
+# Some students only, preview first
+./instructor/catch-up-students.sh --lab 2 --students student-03,student-07 --dry-run
+----
+
+It takes the same id options as `prepare-students.sh`.
 
 == Shared cluster progress
 

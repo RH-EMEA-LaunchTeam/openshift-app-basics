@@ -3,7 +3,7 @@ runtime:
 
 site:
   title: OpenShift application basics
-  url: https://jwimsingues.github.io/openshift-app-basics
+  url: https://rh-emea-launchteam.github.io/openshift-app-basics
   start_page: openshift-app-basics::index.adoc
 
 content:

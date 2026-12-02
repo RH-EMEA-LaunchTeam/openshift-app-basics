@@ -16,6 +16,10 @@ OpenShift GitOps syncs the `gitops/` directory into that namespace.
 * The cluster can read the Git repository
 * You are in the repository root
 
+TIP: Missed an earlier lab, or want to repeat this one?
+Run `./scripts/catch-up.sh 6` from the repository root.
+See xref:catch-up.adoc[Catch up to a lab].
+
 == How it works
 
 An Application points at a Git path and a destination namespace.

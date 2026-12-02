@@ -28,3 +28,4 @@
 ** xref:06-gitops.adoc#remove-objects[Remove the hand-managed objects]
 ** xref:06-gitops.adoc#application[Create the Application]
 ** xref:06-gitops.adoc#sync[Wait for sync]
+* xref:catch-up.adoc[Catch up to a lab]

@@ -97,41 +97,9 @@ for cmd in oc envsubst; do
   fi
 done
 
-students=()
-if [[ -n "${STUDENTS_CSV}" ]]; then
-  IFS=',' read -r -a students <<< "${STUDENTS_CSV}"
-else
-  if ! [[ "${COUNT}" =~ ^[0-9]+$ && "${COUNT}" -ge 1 ]]; then
-    echo "--count must be a positive integer" >&2
-    exit 1
-  fi
-  if ! [[ "${START}" =~ ^[0-9]+$ && "${START}" -ge 0 ]]; then
-    echo "--start must be a non-negative integer" >&2
-    exit 1
-  fi
-  if ! [[ "${PAD}" =~ ^[0-9]+$ && "${PAD}" -ge 1 ]]; then
-    echo "--pad must be a positive integer" >&2
-    exit 1
-  fi
-  end=$((START + COUNT - 1))
-  for ((i = START; i <= end; i++)); do
-    students+=("$(printf "%s-%0${PAD}d" "${PREFIX}" "${i}")")
-  done
-fi
-
-# Trim whitespace around ids from --students
-cleaned=()
-for id in "${students[@]}"; do
-  id="$(echo "${id}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
-  [[ -z "${id}" ]] && continue
-  cleaned+=("${id}")
-done
-students=("${cleaned[@]}")
-
-if [[ "${#students[@]}" -eq 0 ]]; then
-  echo "No student ids to create." >&2
-  exit 1
-fi
+# shellcheck source=student-ids.sh
+source "${ROOT}/student-ids.sh"
+build_student_ids || exit 1
 
 if [[ "${DRY_RUN}" -eq 0 ]]; then
   if ! oc --context "${CONTEXT}" whoami >/dev/null 2>&1; then

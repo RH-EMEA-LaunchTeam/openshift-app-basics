@@ -15,6 +15,10 @@ This cluster already runs an ingress controller. You do not install one.
 * `APPS_DOMAIN` is set in your shell
 * You are in the repository root
 
+TIP: Missed an earlier lab, or want to repeat this one?
+Run `./scripts/catch-up.sh 3` from the repository root.
+See xref:catch-up.adoc[Catch up to a lab].
+
 == How it works
 
 A Service is reachable only inside the cluster.
